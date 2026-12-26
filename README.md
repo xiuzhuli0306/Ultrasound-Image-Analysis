@@ -7,7 +7,7 @@
 - **Data scope:** 8,500 ultrasound images in the original project.
 - **Methods:** ResNet, EfficientNet, ConvNeXt, U-Net-style segmentation, test-time augmentation and model ensembles.
 - **Delivery:** Four task-specific models with a unified inference pipeline and compressed submission format.
-- **My contribution:** Segmentation method review, analysis of the six-model ensemble and task-level results, and technical presentation.
+- **My contribution:** Contributed to code development, segmentation model experiments, experimental tuning, six-model ensemble evaluation and task-level performance analysis in collaboration with the team.
 
 ## Pipeline
 
