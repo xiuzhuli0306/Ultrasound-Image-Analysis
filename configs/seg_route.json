@@ -1,0 +1,57 @@
+{
+  "threshold": 0.02,
+  "metric": "global_fg_dice (official, sum-based)",
+  "tta": true,
+  "model_tags": [
+    "resnet50_segment_only_augment",
+    "resnet50_seg_weightedce",
+    "resnet50_seg_geo_f0",
+    "seg_geo_effb4",
+    "seg_geo_effb4_320",
+    "seg_geo_r50_320"
+  ],
+  "model_weights": [
+    "checkpoints/segmentation/resnet50_segment_only_augment/best_seg_model.pth",
+    "checkpoints/segmentation/resnet50_seg_weightedce/best_seg_model.pth",
+    "checkpoints/segmentation/resnet50_seg_geo_f0/best_seg_model.pth",
+    "checkpoints/segmentation/seg_geo_effb4/best_seg_model.pth",
+    "checkpoints/segmentation/seg_geo_effb4_320/best_seg_model.pth",
+    "checkpoints/segmentation/seg_geo_r50_320/best_seg_model.pth"
+  ],
+  "model_resolutions": [
+    256,
+    256,
+    256,
+    256,
+    320,
+    320
+  ],
+  "route": {
+    "SEG_01": "ensemble",
+    "SEG_02": "ensemble",
+    "SEG_03": "ensemble",
+    "SEG_04": "seg_geo_effb4_320",
+    "SEG_05": "ensemble",
+    "SEG_06": "ensemble",
+    "SEG_07": "ensemble",
+    "SEG_08": "ensemble",
+    "SEG_09": "ensemble",
+    "SEG_10": "ensemble",
+    "SEG_11": "ensemble",
+    "SEG_12": "ensemble"
+  },
+  "route_legacy_batch": {
+    "SEG_01": "ensemble",
+    "SEG_02": "ensemble",
+    "SEG_03": "ensemble",
+    "SEG_04": "seg_geo_effb4_320",
+    "SEG_05": "ensemble",
+    "SEG_06": "ensemble",
+    "SEG_07": "ensemble",
+    "SEG_08": "ensemble",
+    "SEG_09": "ensemble",
+    "SEG_10": "ensemble",
+    "SEG_11": "resnet50_seg_geo_f0",
+    "SEG_12": "ensemble"
+  }
+}

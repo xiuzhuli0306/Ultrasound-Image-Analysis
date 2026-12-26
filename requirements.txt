@@ -1,0 +1,23 @@
+# DSAI5206 machine vision group project
+# Python 3.12; CUDA 11.8 PyTorch wheels (also run on CUDA 12.x drivers).
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# Core deep learning
+torch==2.5.1+cu118
+torchvision==0.20.1+cu118
+
+# Data and numerical processing
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+
+# Image processing and augmentation
+opencv-python==5.0.0.93
+opencv-python-headless==5.0.0.93
+albumentations==2.0.8
+segmentation-models-pytorch==0.5.0
+
+# Visualization, logging and experiment tracking
+matplotlib==3.11.2
+tqdm==4.70.1
+wandb==0.31.0

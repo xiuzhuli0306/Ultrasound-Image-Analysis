@@ -1,0 +1,21 @@
+# Large binaries and generated artifacts (shared via cloud drive, not git)
+checkpoints/
+data/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Local credentials and model/data artifacts
+.env
+.env.*
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.log
+.venv/
+.ipynb_checkpoints/
