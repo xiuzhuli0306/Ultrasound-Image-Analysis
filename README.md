@@ -1,18 +1,29 @@
-# Ultrasound Image Analysis — Multi-Task Machine Vision
+# Ultrasound Image Analysis | Multi-task Computer Vision
 
-This is a code-only copy of the collaborative DSAI5206 Group 4 ultrasound multi-task project. The original team developed the system for classification, segmentation, detection and regression. The project starts from a shared ResNet-18 baseline and moves to **four independently trained models** (one per task type) because the joint model suffered from conflicting gradients across tasks. A single joint inference script combines the four models into one submission file, and a compression step guarantees the file stays below the 1MB submission limit.
+超声图像多任务分析系统，涵盖图像分类、分割、目标检测和坐标回归。利用任务专用模型与分割集成方案改善模型表现。
 
----
+## Project at a glance
 
-## Project overview
+- **Data scope:** 8,500 ultrasound images in the original project.
+- **Methods:** ResNet, EfficientNet, ConvNeXt, U-Net-style segmentation, test-time augmentation and model ensembles.
+- **Delivery:** Four task-specific models with a unified inference pipeline and compressed submission format.
+- **My contribution:** Segmentation method review, analysis of the six-model ensemble and task-level results, and technical presentation.
 
-This project processes 8,500 ultrasound images across four image-analysis tasks. The final system uses task-specific neural networks and an ensemble routing approach for segmentation.
+## Pipeline
 
-**My contribution:** segmentation-method review, analysis of the six-model ensemble and per-task results, and preparation of the project presentation and technical explanation.
+```mermaid
+flowchart LR
+    I[Ultrasound image] --> C[Classification]
+    I --> S[Segmentation ensemble]
+    I --> D[Detection]
+    I --> R[Regression]
+    C --> O[Unified inference output]
+    S --> O
+    D --> O
+    R --> O
+```
 
-**Repository scope:** the source provided by the original collaborative project is retained here, including the original instructor-provided baseline. Datasets, medical images, model checkpoints, submission outputs and externally hosted artifacts are **not included**. The scores below are the team's reported experimental results; this code-only copy has not been independently rerun. Access and redistribution are subject to the original contributors' and data providers' permissions.
-
----
+**Scope:** Collaborative research and implementation, including the original instructor-provided baseline. All metrics below are reported team results. The code-only repository excludes datasets, medical images, model checkpoints and submission outputs, and has not been independently rerun. Access and redistribution require the original contributors' and data providers' permissions.
 
 ## 1. Final results
 
@@ -27,7 +38,9 @@ The detection and regression scores exceed the Strong benchmark, while the class
 
 ---
 
-## 2. Repository structure
+## 2. Original project structure
+
+The data, checkpoints and outputs directories shown below describe the original working environment; they are not included in this repository.
 
 ```
 machine_vision_project/
@@ -62,7 +75,7 @@ All images are stored as `256 × 256 × 3` uint8 arrays. Regression coordinates 
 
 ## 3. Environment setup
 
-The project was developed on Linux with Python 3.12, CUDA 12.2 and an NVIDIA A6000 GPU. A GPU is required for reasonable training time; inference also runson CPU but is much slower.
+The project was developed on Linux with Python 3.12, CUDA 12.2 and an NVIDIA A6000 GPU. A GPU is required for reasonable training time; inference also runs on CPU but is much slower.
 
 Create and activate a conda environment, then install the dependencies.
 
